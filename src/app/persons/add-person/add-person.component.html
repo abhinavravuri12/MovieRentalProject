@@ -1,0 +1,54 @@
+<h3>Add Person</h3>
+<form (ngSubmit)="addPerson()">
+<div>
+<label>Username:
+<input [(ngModel)]="person.username" name="username" required />
+</label>
+</div>
+<div>
+<label>Email:
+<input [(ngModel)]="person.email" name="email" required />
+</label>
+</div>
+<div>
+<label>Role:
+<select [(ngModel)]="person.role" name="role">
+<option>Customer</option>
+<option>Admin</option>
+<option>Delivery</option>
+</select>
+</label>
+</div>
+<div>
+<label>Membership:
+<select [(ngModel)]="person.membershipType" name="membershipType">
+<option>Silver</option>
+<option>Gold</option>
+<option>Platinum</option>
+</select>
+</label>
+</div>
+<button type="submit">Add Person</button>
+</form>
+<hr />
+<h3>Persons List</h3>
+<table border="1" cellpadding="6" cellspacing="0" *ngIf="persons.length > 0">
+<tr>
+<th>ID</th>
+<th>Username</th>
+<th>Email</th>
+<th>Role</th>
+<th>Membership</th>
+<th>Action</th>
+</tr>
+<tr *ngFor="let p of persons">
+<td>{{ p.id }}</td>
+<td>{{ p.username }}</td>
+<td>{{ p.email }}</td>
+<td>{{ p.role }}</td>
+<td>{{ p.membershipType }}</td>
+<td><button (click)="deletePerson(p.id)">Delete</button></td>
+</tr>
+</table>
+<p *ngIf="persons.length === 0">No persons added yet.</p>
+ 

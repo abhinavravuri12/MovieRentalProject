@@ -1,0 +1,12 @@
+<h3>Manage Persons</h3>
+<a routerLink="/persons/add">Add Person</a>
+<table border="1" cellpadding="6" cellspacing="0">
+<tr><th>Username</th><th>Email</th><th>Role</th><th>Membership</th><th>Action</th></tr>
+<tr *ngFor="let p of persons">
+<td>{{p.username}}</td>
+<td>{{p.email}}</td>
+<td>{{p.role}}</td>
+<td>{{p.membershipType}}</td>
+<td><button (click)="deletePerson(p.id)">Delete</button></td>
+</tr>
+</table>

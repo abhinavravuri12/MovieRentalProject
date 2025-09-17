@@ -1,0 +1,19 @@
+<!-- src/app/home/home.component.html -->
+
+<!-- Hero / Welcome Section -->
+<div class="hero-section">
+  <h1>Welcome to Movie Rentals</h1>
+  <p>Rent the latest movies anytime, anywhere.</p>
+</div>
+
+<!-- Recently Added Movies -->
+<h2>Recently Added Movies</h2>
+<div class="movies-grid">
+  <div class="movie-card" *ngFor="let m of movies">
+    <h3>{{ m.title }}</h3>
+    <p>Genre: {{ m.genre }}</p>
+    <p>Language: {{ m.language }}</p>
+    <p>Stock: {{ m.stock }}</p>
+    <p>BluRay Cost: ₹{{ m.bluRayCost }}</p>
+  </div>
+</div>

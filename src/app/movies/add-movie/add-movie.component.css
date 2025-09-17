@@ -1,0 +1,174 @@
+/* Set background image for the whole component */
+
+:host {
+
+  display: block;
+
+  min-height: 100vh; /* Full viewport height */
+
+  background-image: url('https://cdn.pixabay.com/photo/2019/04/24/21/55/cinema-4153289_1280.jpg'); /* Path to your image */
+
+  background-size: cover;      /* Make sure image covers entire area */
+
+  background-position: center; /* Center the image */
+
+  background-repeat: no-repeat;
+
+  padding: 20px;
+
+  box-sizing: border-box;
+
+  font-family: Arial, sans-serif;
+
+  color: #333;
+
+}
+
+/* Form container with semi-transparent background */
+
+form {
+
+  max-width: 500px;
+
+  margin: 40px auto;
+
+  padding: 20px;
+
+  border-radius: 8px;
+
+  background-color: rgba(255, 255, 255, 0.85); /* White with transparency */
+
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+
+}
+
+/* Form fields */
+
+form div {
+
+  margin-bottom: 12px;
+
+}
+
+label {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  font-weight: 500;
+
+}
+
+input[type="text"],
+
+input[type="number"] {
+
+  width: 60%;
+
+  padding: 6px 8px;
+
+  border: 1px solid #ccc;
+
+  border-radius: 4px;
+
+}
+
+/* Submit button */
+
+button[type="submit"] {
+
+  background-color: #4caf50;
+
+  color: white;
+
+  padding: 8px 14px;
+
+  border: none;
+
+  border-radius: 4px;
+
+  cursor: pointer;
+
+  font-weight: 500;
+
+}
+
+button[type="submit"]:hover {
+
+  background-color: #45a049;
+
+}
+
+/* Recently Added Movies Table */
+
+table {
+
+  width: 90%;
+
+  margin: 20px auto;
+
+  border-collapse: collapse;
+
+  text-align: left;
+
+  background-color: rgba(255, 255, 255, 0.85); /* Semi-transparent table */
+
+  border-radius: 8px;
+
+  overflow: hidden;
+
+}
+
+th, td {
+
+  padding: 8px 12px;
+
+  border: 1px solid #ddd;
+
+}
+
+th {
+
+  background-color: rgba(242, 242, 242, 0.9);
+
+  font-weight: 600;
+
+}
+
+tr:nth-child(even) {
+
+  background-color: rgba(250, 250, 250, 0.9);
+
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+  form label {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+  }
+
+  input[type="text"],
+
+  input[type="number"] {
+
+    width: 100%;
+
+    margin-top: 4px;
+
+  }
+
+  table {
+
+    width: 100%;
+
+  }
+
+}
+ 

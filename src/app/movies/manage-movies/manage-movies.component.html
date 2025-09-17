@@ -1,0 +1,32 @@
+<h3>Add Movie</h3>
+<form (ngSubmit)="addMovie()">
+<div><label>Title: <input [(ngModel)]="movie.title" name="title" required /></label></div>
+<div><label>Genre: <input [(ngModel)]="movie.genre" name="genre" required /></label></div>
+<div><label>Language: <input [(ngModel)]="movie.language" name="language" required /></label></div>
+<div><label>Stock: <input type="number" [(ngModel)]="movie.stock" name="stock" /></label></div>
+<div><label>BluRay Cost: <input type="number" step="0.01" [(ngModel)]="movie.bluRayCost" name="bluRayCost" /></label></div>
+<button type="submit">Add Movie</button>
+</form>
+<hr />
+<h3>Manage Movies</h3>
+<table border="1" cellpadding="6" cellspacing="0" *ngIf="movies.length > 0">
+<tr>
+<th>Title</th>
+<th>Genre</th>
+<th>Language</th>
+<th>Stock</th>
+<th>BluRay Cost</th>
+<th>Action</th>
+</tr>
+<tr *ngFor="let m of movies">
+<td>{{ m.title }}</td>
+<td>{{ m.genre }}</td>
+<td>{{ m.language }}</td>
+<td>{{ m.stock }}</td>
+<td>{{ m.bluRayCost }}</td>
+<td>
+<button (click)="deleteMovie(m.id)">Delete</button>
+</td>
+</tr>
+</table>
+ 

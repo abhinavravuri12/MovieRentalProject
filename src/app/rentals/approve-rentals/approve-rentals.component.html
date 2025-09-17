@@ -1,0 +1,60 @@
+<h3>Pending Rentals</h3>
+<table border="1" cellpadding="6" cellspacing="0" *ngIf="rentals.length > 0">
+<tr>
+<th>ID</th>
+<th>Movie</th>
+<th>Customer</th>
+<th>Days</th>
+<th>Action</th>
+</tr>
+<tr *ngFor="let r of rentals">
+<td>{{ r.id }}</td>
+<td>{{ r.movieTitle }}</td>
+<td>{{ r.customer }}</td>
+<td>{{ r.days }}</td>
+<td>
+<button (click)="approveRental(r.id)">Approve</button>
+<button (click)="rejectRental(r.id)">Reject</button>
+</td>
+</tr>
+</table>
+<p *ngIf="rentals.length === 0">No pending rentals.</p>
+<hr />
+<h3>Approved Rentals</h3>
+<table border="1" cellpadding="6" cellspacing="0" *ngIf="approvedRentals.length > 0">
+<tr>
+<th>ID</th>
+<th>Movie</th>
+<th>Customer</th>
+<th>Days</th>
+<th>Action</th>
+</tr>
+<tr *ngFor="let r of approvedRentals">
+<td>{{ r.id }}</td>
+<td>{{ r.movieTitle }}</td>
+<td>{{ r.customer }}</td>
+<td>{{ r.days }}</td>
+<td><button (click)="deleteRentalFromApproved(r.id)">Remove</button></td>
+</tr>
+</table>
+<p *ngIf="approvedRentals.length === 0">No approved rentals.</p>
+<hr />
+<h3>Rejected Rentals</h3>
+<table border="1" cellpadding="6" cellspacing="0" *ngIf="rejectedRentals.length > 0">
+<tr>
+<th>ID</th>
+<th>Movie</th>
+<th>Customer</th>
+<th>Days</th>
+<th>Action</th>
+</tr>
+<tr *ngFor="let r of rejectedRentals">
+<td>{{ r.id }}</td>
+<td>{{ r.movieTitle }}</td>
+<td>{{ r.customer }}</td>
+<td>{{ r.days }}</td>
+<td><button (click)="deleteRentalFromRejected(r.id)">Remove</button></td>
+</tr>
+</table>
+<p *ngIf="rejectedRentals.length === 0">No rejected rentals.</p>
+ 
